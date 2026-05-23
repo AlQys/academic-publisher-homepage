@@ -1,82 +1,132 @@
 "use client";
 
-import { Search, ChevronDown } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { useState } from "react";
+import { ArrowRight, BookOpen } from "lucide-react";
+import Link from "next/link";
 
-const categories = [
-  "Semua Bidang",
-  "Sains & Teknologi",
-  "Pendidikan",
-  "Sosial & Humaniora",
-  "Kesehatan & Kedokteran",
-  "Bisnis & Manajemen",
+const journals = [
+  {
+    title: "Journal of Science and Technology",
+    eissn: "1234-5678",
+    year: "2018",
+    sinta: "2",
+    coverColor: "bg-primary",
+    coverTitle: "JOURNAL OF\nSCIENCE AND\nTECHNOLOGY",
+  },
+  {
+    title: "International Journal of Education",
+    eissn: "2345-6789",
+    year: "2019",
+    sinta: "3",
+    coverColor: "bg-purple-600",
+    coverTitle: "INTERNATIONAL\nJOURNAL OF\nEDUCATION",
+  },
+  {
+    title: "Journal of Social and Humanities",
+    eissn: "3456-7890",
+    year: "2020",
+    sinta: "4",
+    coverColor: "bg-teal-600",
+    coverTitle: "JOURNAL OF\nSOCIAL AND\nHUMANITIES",
+  },
+  {
+    title: "Journal of Health and Medicine",
+    eissn: "4567-8901",
+    year: "2021",
+    sinta: "4",
+    coverColor: "bg-amber-600",
+    coverTitle: "JOURNAL OF\nHEALTH AND\nMEDICINE",
+  },
+  {
+    title: "Journal of Business and Management",
+    eissn: "5678-9012",
+    year: "2021",
+    sinta: "3",
+    coverColor: "bg-slate-700",
+    coverTitle: "JOURNAL OF\nBUSINESS AND\nMANAGEMENT",
+  },
+  {
+    title: "Journal of Engineering",
+    eissn: "6789-0123",
+    year: "2022",
+    sinta: "2",
+    coverColor: "bg-blue-800",
+    coverTitle: "JOURNAL OF\nENGINEERING",
+  },
 ];
 
-export function SearchSection() {
-  const [selectedCategory, setSelectedCategory] = useState("Semua Bidang");
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+function getSintaColor(sinta: string) {
+  switch (sinta) {
+    case "2":
+      return "bg-primary/10 text-primary";
+    case "3":
+      return "bg-purple-100 text-purple-600";
+    case "4":
+      return "bg-teal-100 text-teal-600";
+    default:
+      return "bg-muted text-muted-foreground";
+  }
+}
 
+export function OurJournals() {
   return (
-    <section className="relative -mt-8 z-10 px-4 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-4xl">
-        <div className="rounded-xl border border-border bg-card p-6 shadow-lg">
-          <div className="flex items-center gap-4 mb-4">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-secondary">
-              <Search className="h-5 w-5 text-muted-foreground" />
-            </div>
-            <div>
-              <h3 className="text-lg font-semibold text-foreground">Temukan Jurnal</h3>
-              <p className="text-sm text-muted-foreground">Cari jurnal berdasarkan bidang atau kata kunci</p>
-            </div>
-          </div>
-          
-          <div className="flex flex-col gap-3 sm:flex-row">
-            {/* Search Input */}
-            <div className="flex-1">
-              <input
-                type="text"
-                placeholder="Cari judul jurnal atau kata kunci..."
-                className="h-12 w-full rounded-lg border border-border bg-background px-4 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
-              />
-            </div>
-            
-            {/* Category Dropdown */}
-            <div className="relative">
-              <button
-                onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                className="flex h-12 w-full items-center justify-between gap-2 rounded-lg border border-border bg-background px-4 text-sm text-foreground sm:w-48"
+    <section className="bg-background py-16">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
+        <div className="flex items-center justify-between mb-8">
+          <h2 className="text-2xl font-bold text-foreground">Our Journals</h2>
+          <Link
+            href="#"
+            className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+          >
+            View All Journals
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+
+        {/* Journals Grid */}
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {journals.map((journal) => (
+            <div
+              key={journal.title}
+              className="group flex gap-4 rounded-xl border border-border bg-card p-4 transition-all duration-300 hover:border-primary/30 hover:shadow-md cursor-pointer"
+            >
+              {/* Book Cover */}
+              <div
+                className={`relative flex-shrink-0 w-24 h-32 ${journal.coverColor} rounded-lg flex flex-col justify-between p-3 text-white shadow-md`}
               >
-                <span className="truncate">{selectedCategory}</span>
-                <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground" />
-              </button>
-              {isDropdownOpen && (
-                <div className="absolute top-full left-0 right-0 z-10 mt-1 rounded-lg border border-border bg-card p-1 shadow-lg">
-                  {categories.map((category) => (
-                    <button
-                      key={category}
-                      onClick={() => {
-                        setSelectedCategory(category);
-                        setIsDropdownOpen(false);
-                      }}
-                      className={`block w-full rounded-md px-3 py-2 text-left text-sm transition-colors ${
-                        selectedCategory === category
-                          ? "bg-primary text-primary-foreground"
-                          : "text-foreground hover:bg-secondary"
-                      }`}
-                    >
-                      {category}
-                    </button>
-                  ))}
+                <p className="text-[8px] font-semibold leading-tight whitespace-pre-line">
+                  {journal.coverTitle}
+                </p>
+                <div className="flex items-center gap-1">
+                  <BookOpen className="h-3 w-3" />
                 </div>
-              )}
+              </div>
+
+              {/* Journal Info */}
+              <div className="flex flex-col justify-between py-1 flex-1 min-w-0">
+                <div>
+                  <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors line-clamp-2">
+                    {journal.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    eISSN: {journal.eissn}
+                  </p>
+                  <p className="text-sm text-muted-foreground">
+                    Published since {journal.year}
+                  </p>
+                </div>
+                <div className="mt-3">
+                  <span
+                    className={`inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold ${getSintaColor(
+                      journal.sinta
+                    )}`}
+                  >
+                    SINTA {journal.sinta}
+                  </span>
+                </div>
+              </div>
             </div>
-            
-            {/* Search Button */}
-            <Button size="lg" className="h-12 px-8">
-              Cari
-            </Button>
-          </div>
+          ))}
         </div>
       </div>
     </section>
