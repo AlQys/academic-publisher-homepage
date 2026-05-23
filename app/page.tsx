@@ -13,6 +13,8 @@ export default function HomePage() {
       <main>
         <HeroSection />
         <JournalCards />
+        <OurJournals />
+        <InfoCards />
         <PublicationStats />
       </main>
       <Footer />
