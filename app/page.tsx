@@ -12,9 +12,9 @@ export default function HomePage() {
       <Navbar />
       <main>
         <HeroSection />
-        <JournalCards />
         <OurJournals />
         <InfoCards />
+        <JournalCards />
         <PublicationStats />
       </main>
       <Footer />
