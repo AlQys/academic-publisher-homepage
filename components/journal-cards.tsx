@@ -1,146 +1,118 @@
-import { ArrowUpRight, BookOpen, TrendingUp, Award } from "lucide-react";
+import { ArrowRight, BookOpen } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import Link from "next/link";
 
 const journals = [
   {
-    title: "Journal of Applied Sciences",
-    category: "Physical Sciences",
-    impactFactor: "8.42",
-    articles: "2,847",
-    description: "Interdisciplinary research bridging theoretical and applied sciences.",
-    trending: true,
-    color: "bg-primary/10 text-primary",
+    title: "Journal of Science and Technology",
+    eissn: "1234-5678",
+    since: "Terbit sejak 2018",
+    sinta: "SINTA 2",
+    sintaColor: "bg-green-500",
+    coverColor: "bg-purple-600",
+    coverTitle: ["JOURNAL OF", "SCIENCE", "AND TECHNOLOGY"],
   },
   {
-    title: "Global Health Review",
-    category: "Life Sciences",
-    impactFactor: "12.7",
-    articles: "1,923",
-    description: "Leading research on public health policy and epidemiology worldwide.",
-    trending: true,
-    color: "bg-accent/10 text-accent",
+    title: "International Journal of Education",
+    eissn: "2345-6789",
+    since: "Terbit sejak 2019",
+    sinta: "SINTA 3",
+    sintaColor: "bg-orange-500",
+    coverColor: "bg-orange-500",
+    coverTitle: ["INTERNATIONAL", "JOURNAL OF", "EDUCATION"],
   },
   {
-    title: "Digital Humanities Quarterly",
-    category: "Humanities",
-    impactFactor: "5.31",
-    articles: "984",
-    description: "Exploring the intersection of technology and humanistic inquiry.",
-    trending: false,
-    color: "bg-chart-5/10 text-chart-5",
+    title: "Journal of Social and Humanities",
+    eissn: "3456-7890",
+    since: "Terbit sejak 2020",
+    sinta: "SINTA 4",
+    sintaColor: "bg-blue-500",
+    coverColor: "bg-teal-600",
+    coverTitle: ["JOURNAL OF", "SOCIAL AND", "HUMANITIES"],
   },
   {
-    title: "Behavioral Economics",
-    category: "Social Sciences",
-    impactFactor: "9.85",
-    articles: "1,456",
-    description: "Understanding decision-making through economic and psychological lenses.",
-    trending: true,
-    color: "bg-chart-2/10 text-chart-2",
+    title: "Journal of Health and Medicine",
+    eissn: "4567-8901",
+    since: "Terbit sejak 2021",
+    sinta: "SINTA 4",
+    sintaColor: "bg-blue-500",
+    coverColor: "bg-amber-500",
+    coverTitle: ["JOURNAL OF", "HEALTH AND", "MEDICINE"],
   },
   {
-    title: "Quantum Information Review",
-    category: "Physical Sciences",
-    impactFactor: "14.2",
-    articles: "756",
-    description: "Cutting-edge research in quantum computing and information theory.",
-    trending: true,
-    color: "bg-primary/10 text-primary",
-  },
-  {
-    title: "Environmental Policy Studies",
-    category: "Social Sciences",
-    impactFactor: "7.63",
-    articles: "1,234",
-    description: "Evidence-based research informing environmental governance.",
-    trending: false,
-    color: "bg-accent/10 text-accent",
+    title: "Journal of Business and Management",
+    eissn: "5678-9012",
+    since: "Terbit sejak 2021",
+    sinta: "SINTA 3",
+    sintaColor: "bg-orange-500",
+    coverColor: "bg-slate-700",
+    coverTitle: ["JOURNAL OF", "BUSINESS AND", "MANAGEMENT"],
   },
 ];
 
 export function JournalCards() {
   return (
-    <section className="bg-background py-20 sm:py-24">
+    <section className="bg-background py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Featured Journals
+        <div className="flex items-center justify-between mb-8">
+          <h2 className="text-2xl font-bold tracking-tight text-foreground">
+            Jurnal Kami
           </h2>
-          <p className="mt-4 text-lg text-muted-foreground">
-            Explore our collection of high-impact, peer-reviewed academic journals
-          </p>
+          <Link 
+            href="#"
+            className="flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+          >
+            Lihat Semua Jurnal
+            <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
 
         {/* Journals Grid */}
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {journals.map((journal) => (
             <Card
               key={journal.title}
               className="group cursor-pointer border-border bg-card transition-all duration-300 hover:border-primary/30 hover:shadow-lg"
             >
-              <CardContent className="p-6">
-                {/* Category & Trending */}
-                <div className="flex items-center justify-between">
-                  <Badge variant="secondary" className={journal.color}>
-                    {journal.category}
-                  </Badge>
-                  {journal.trending && (
-                    <div className="flex items-center gap-1 text-xs font-medium text-primary">
-                      <TrendingUp className="h-3 w-3" />
-                      Trending
-                    </div>
-                  )}
-                </div>
-
-                {/* Title */}
-                <h3 className="mt-4 text-lg font-semibold text-foreground group-hover:text-primary transition-colors">
-                  {journal.title}
-                </h3>
-
-                {/* Description */}
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {journal.description}
-                </p>
-
-                {/* Stats */}
-                <div className="mt-6 flex items-center gap-6 border-t border-border pt-4">
-                  <div className="flex items-center gap-2">
-                    <Award className="h-4 w-4 text-primary" />
+              <CardContent className="p-4">
+                <div className="flex gap-4">
+                  {/* Book Cover */}
+                  <div className={`${journal.coverColor} h-28 w-20 shrink-0 rounded-md shadow-md flex flex-col justify-between p-2`}>
                     <div>
-                      <p className="text-sm font-semibold text-foreground">{journal.impactFactor}</p>
-                      <p className="text-xs text-muted-foreground">Impact Factor</p>
+                      {journal.coverTitle.map((line, i) => (
+                        <p key={i} className="text-[8px] font-bold text-white leading-tight">
+                          {line}
+                        </p>
+                      ))}
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <BookOpen className="h-3 w-3 text-white/70" />
                     </div>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <BookOpen className="h-4 w-4 text-accent" />
+                  
+                  {/* Info */}
+                  <div className="flex flex-col justify-between py-1">
                     <div>
-                      <p className="text-sm font-semibold text-foreground">{journal.articles}</p>
-                      <p className="text-xs text-muted-foreground">Articles</p>
+                      <h3 className="text-sm font-semibold text-foreground leading-tight group-hover:text-primary transition-colors">
+                        {journal.title}
+                      </h3>
+                      <p className="mt-2 text-xs text-muted-foreground">
+                        eISSN: {journal.eissn}
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        {journal.since}
+                      </p>
                     </div>
+                    <Badge className={`${journal.sintaColor} text-white text-[10px] w-fit mt-2`}>
+                      {journal.sinta}
+                    </Badge>
                   </div>
-                </div>
-
-                {/* Link */}
-                <div className="mt-4 flex items-center gap-1 text-sm font-medium text-primary opacity-0 transition-opacity group-hover:opacity-100">
-                  Explore Journal
-                  <ArrowUpRight className="h-4 w-4" />
                 </div>
               </CardContent>
             </Card>
           ))}
-        </div>
-
-        {/* View All Link */}
-        <div className="mt-12 text-center">
-          <a
-            href="#"
-            className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
-          >
-            View all 150+ journals
-            <ArrowUpRight className="h-4 w-4" />
-          </a>
         </div>
       </div>
     </section>
