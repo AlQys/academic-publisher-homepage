@@ -7,8 +7,8 @@ const _geist = Geist({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: 'Publisher Jurnal Ilmiah - Mendukung Publikasi Berkualitas',
-  description: 'Kami berkomitmen untuk menyebarluaskan pengetahuan melalui jurnal ilmiah bereputasi dan proses editorial yang profesional.',
+  title: 'Scholarly Press - Academic Journal Publishing',
+  description: 'A leading academic publisher dedicated to advancing knowledge through peer-reviewed research across sciences, humanities, and social sciences.',
   generator: 'v0.app',
   icons: {
     icon: [

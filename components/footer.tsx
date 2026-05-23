@@ -1,86 +1,75 @@
 import Link from "next/link";
-import { BookOpen, Facebook, Twitter, Instagram, Youtube, Mail, Phone, MapPin } from "lucide-react";
+import { BookOpen, Twitter, Linkedin, Youtube, Mail } from "lucide-react";
 
 const footerLinks = {
   journals: {
-    title: "Jurnal",
+    title: "Journals",
     links: [
-      { label: "Sains & Teknologi", href: "#" },
-      { label: "Pendidikan", href: "#" },
-      { label: "Sosial & Humaniora", href: "#" },
-      { label: "Kesehatan", href: "#" },
-      { label: "Bisnis & Manajemen", href: "#" },
+      { label: "Life Sciences", href: "#" },
+      { label: "Physical Sciences", href: "#" },
+      { label: "Social Sciences", href: "#" },
+      { label: "Humanities", href: "#" },
+      { label: "All Journals", href: "#" },
     ],
   },
   authors: {
-    title: "Untuk Penulis",
+    title: "For Authors",
     links: [
-      { label: "Panduan Penulis", href: "#" },
-      { label: "Template Artikel", href: "#" },
-      { label: "Proses Submission", href: "#" },
-      { label: "Biaya Publikasi", href: "#" },
-      { label: "FAQ", href: "#" },
+      { label: "Submit Paper", href: "#" },
+      { label: "Author Guidelines", href: "#" },
+      { label: "Publication Ethics", href: "#" },
+      { label: "Open Access", href: "#" },
+      { label: "Peer Review Process", href: "#" },
     ],
   },
-  about: {
-    title: "Tentang Kami",
+  resources: {
+    title: "Resources",
     links: [
-      { label: "Profil", href: "#" },
-      { label: "Tim Editorial", href: "#" },
-      { label: "Mitra", href: "#" },
-      { label: "Karir", href: "#" },
-      { label: "Kontak", href: "#" },
+      { label: "Research Tools", href: "#" },
+      { label: "Citation Guides", href: "#" },
+      { label: "Webinars", href: "#" },
+      { label: "News & Updates", href: "#" },
+      { label: "Help Center", href: "#" },
+    ],
+  },
+  company: {
+    title: "Company",
+    links: [
+      { label: "About Us", href: "#" },
+      { label: "Careers", href: "#" },
+      { label: "Press", href: "#" },
+      { label: "Contact", href: "#" },
+      { label: "Partners", href: "#" },
     ],
   },
 };
 
 const socialLinks = [
-  { icon: Facebook, href: "#", label: "Facebook" },
   { icon: Twitter, href: "#", label: "Twitter" },
-  { icon: Instagram, href: "#", label: "Instagram" },
+  { icon: Linkedin, href: "#", label: "LinkedIn" },
   { icon: Youtube, href: "#", label: "YouTube" },
+  { icon: Mail, href: "#", label: "Email" },
 ];
 
 export function Footer() {
   return (
     <footer className="border-t border-border bg-card">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid gap-8 lg:grid-cols-5">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <div className="grid gap-8 lg:grid-cols-6">
           {/* Brand Column */}
           <div className="lg:col-span-2">
-            <Link href="/" className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg border-2 border-primary">
-                <BookOpen className="h-5 w-5 text-primary" />
+            <Link href="/" className="flex items-center gap-2">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary">
+                <BookOpen className="h-5 w-5 text-primary-foreground" />
               </div>
-              <div>
-                <span className="block text-lg font-bold tracking-tight text-foreground">
-                  PUBLISHER JURNAL ILMIAH
-                </span>
-                <span className="block text-xs text-muted-foreground">
-                  Mendukung Publikasi Berkualitas
-                </span>
-              </div>
+              <span className="text-xl font-semibold tracking-tight text-foreground">
+                Scholarly Press
+              </span>
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
-              Kami berkomitmen untuk menyebarluaskan pengetahuan melalui jurnal ilmiah bereputasi dan proses editorial yang profesional.
+              Advancing knowledge through peer-reviewed research since 1985. 
+              Committed to open science and academic excellence.
             </p>
-            
-            {/* Contact Info */}
-            <div className="mt-6 space-y-2">
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Mail className="h-4 w-4" />
-                <span>info@publisherjurnal.id</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Phone className="h-4 w-4" />
-                <span>+62 21 1234 5678</span>
-              </div>
-              <div className="flex items-start gap-2 text-sm text-muted-foreground">
-                <MapPin className="h-4 w-4 shrink-0 mt-0.5" />
-                <span>Jl. Akademik No. 123, Jakarta, Indonesia</span>
-              </div>
-            </div>
-
             {/* Social Links */}
             <div className="mt-6 flex items-center gap-3">
               {socialLinks.map((social) => {
@@ -89,7 +78,7 @@ export function Footer() {
                   <a
                     key={social.label}
                     href={social.href}
-                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground"
+                    className="flex h-10 w-10 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground"
                     aria-label={social.label}
                   >
                     <Icon className="h-4 w-4" />
@@ -124,14 +113,17 @@ export function Footer() {
         {/* Bottom Bar */}
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-border pt-8 sm:flex-row">
           <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} Publisher Jurnal Ilmiah. Hak Cipta Dilindungi.
+            © {new Date().getFullYear()} Scholarly Press. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
             <Link href="#" className="text-sm text-muted-foreground hover:text-primary">
-              Kebijakan Privasi
+              Privacy Policy
             </Link>
             <Link href="#" className="text-sm text-muted-foreground hover:text-primary">
-              Syarat & Ketentuan
+              Terms of Service
+            </Link>
+            <Link href="#" className="text-sm text-muted-foreground hover:text-primary">
+              Accessibility
             </Link>
           </div>
         </div>
